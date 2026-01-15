@@ -1,0 +1,401 @@
+.career-recommender-wrapper-3d {
+  min-height: 100vh;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.solar-3d-stage {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.solar-header-3d {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.solar-title-3d {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  color: #E2E8F0;
+}
+
+.gradient-text-cosmic {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #EF4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.solar-subtitle-3d {
+  font-size: 1.125rem;
+  color: #94A3B8;
+}
+
+.canvas-container {
+  flex: 1;
+  width: 100%;
+  position: relative;
+}
+
+/* Planet Label */
+.planet-label-3d {
+  background: rgba(15, 23, 42, 0.95);
+  border: 2px solid;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Career Detail Panel */
+.career-detail-panel-3d {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15, 23, 42, 0.98);
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 2rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  backdrop-filter: blur(20px);
+  z-index: 200;
+}
+
+.close-panel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 50%;
+  color: #EF4444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-panel:hover {
+  background: rgba(239, 68, 68, 0.3);
+  transform: rotate(90deg);
+}
+
+.panel-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.panel-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.panel-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.panel-header p {
+  color: #94A3B8;
+  font-size: 1.125rem;
+}
+
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 1rem;
+}
+
+.panel-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.panel-stat > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #94A3B8;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #E2E8F0;
+}
+
+.panel-section {
+  margin-bottom: 2rem;
+}
+
+.panel-section h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #E2E8F0;
+}
+
+.skills-tags,
+.trends-tags,
+.companies-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-tag-small {
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.trend-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: #E2E8F0;
+}
+
+.company-tag {
+  padding: 0.5rem 1rem;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: #E2E8F0;
+}
+
+.view-roadmap-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.25rem;
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Roadmap styles - keep previous */
+.roadmap-stage {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+.roadmap-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.roadmap-icon-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.roadmap-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #E2E8F0;
+}
+
+.roadmap-header p {
+  font-size: 1.125rem;
+  color: #94A3B8;
+}
+
+.grid-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 1px;
+  opacity: 0.05;
+  z-index: 0;
+}
+
+.grid-cell {
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.roadmap-flow {
+  position: relative;
+  z-index: 10;
+}
+
+.roadmap-level {
+  margin-bottom: 2rem;
+}
+
+.level-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.level-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #E2E8F0;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.level-indicator h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-left: 90px;
+}
+
+.roadmap-node {
+  padding: 1rem 1.25rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid;
+  border-radius: 1rem;
+  color: #E2E8F0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.roadmap-actions {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.back-button,
+.start-learning-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 2.5rem;
+  border: none;
+  border-radius: 9999px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-button {
+  background: rgba(148, 163, 184, 0.1);
+  border: 2px solid rgba(148, 163, 184, 0.3);
+  color: #E2E8F0;
+}
+
+.start-learning-button {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .solar-title-3d {
+    font-size: 2rem;
+  }
+  
+  .panel-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .nodes-grid {
+    margin-left: 0;
+  }
+  
+  .roadmap-actions {
+    flex-direction: column;
+  }
+}
+/* Add this to existing CSS */
+
+.planet-name-top {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);
+  background: rgba(15, 23, 42, 0.85);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid currentColor;
+  backdrop-filter: blur(10px);
+}
